@@ -1,4 +1,3 @@
-
 import os
 import re
 file, = os.listdir('/input')
@@ -11,7 +10,7 @@ for rows in re.split('\d.*', open('/input/' + file).read())[2:]:
     dist[start] = 0
     queue = [start]
     for node in queue:
-        for nxt in node + 1, node - 1, node + size, node - size:
+        for nxt in node - 1, node + 1, node + size, node - size:
             if rows[nxt] > '#' and dist[nxt] == -1:
                 dist[nxt] = dist[node] + 1
                 queue.append(nxt)
